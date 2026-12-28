@@ -37,6 +37,16 @@
   .dir-toggle{ font-family:'IBM Plex Mono'; font-size:9px; letter-spacing:.05em; color:var(--signal-bright); border:1px solid var(--hairline); padding:5px 8px; border-radius:2px; background:none; }
   .dir-toggle:active{ border-color:var(--signal); }
   .dir-toggle.off{ color:var(--ash-dim); }
+  /* level chip (header) */
+  .lvl-chip{ display:flex; flex-direction:column; align-items:flex-end; gap:4px; background:none; border:none; padding:0; cursor:pointer; }
+  .lvl-chip .lvl-text{ font-family:'IBM Plex Mono'; font-size:9px; letter-spacing:.08em; color:var(--signal-bright); }
+  .lvl-track{ width:46px; height:2px; background:var(--hairline); position:relative; overflow:hidden; }
+  .lvl-fill{ position:absolute; left:0; top:0; bottom:0; background:var(--signal); width:0%; transition:width .4s ease; }
+  /* tabs */
+  .tabs{ position:relative; z-index:2; display:flex; gap:18px; padding:10px 20px 0; border-bottom:1px solid var(--hairline); }
+  .tab{ background:none; border:none; font-family:'IBM Plex Mono'; font-size:9px; letter-spacing:.14em; color:var(--ash); padding:0 0 9px; border-bottom:1.5px solid transparent; cursor:pointer; }
+  .tab.active{ color:var(--signal-bright); border-bottom-color:var(--signal); }
+
   body.no-hints .front-sub{ display:none; }
 
   .sections-row{ position:relative; z-index:2; display:flex; align-items:center; gap:6px; padding:10px 20px 0; }
@@ -49,6 +59,9 @@
   .meter-track{ flex:1; height:2px; background:var(--hairline); position:relative; overflow:hidden; }
   .meter-fill{ position:absolute; left:0; top:0; bottom:0; background:linear-gradient(90deg, var(--signal-dim), var(--signal)); width:0%; transition:width .4s ease; }
   .meter-label{ font-family:'IBM Plex Mono'; font-size:9px; color:var(--ash); white-space:nowrap; }
+  .xp-pop{ position:absolute; right:20px; top:26px; font-family:'IBM Plex Mono'; font-size:9px; color:var(--signal-bright); opacity:0; pointer-events:none; }
+  .xp-pop.go{ animation:xpPop .9s ease forwards; }
+  @keyframes xpPop{ 0%{opacity:0; transform:translateY(4px);} 20%{opacity:1;} 100%{opacity:0; transform:translateY(-8px);} }
 
   main{ position:relative; z-index:2; flex:1; display:flex; align-items:center; justify-content:center; padding:16px 18px; }
 
@@ -74,6 +87,8 @@
   .done-screen.show{ display:block; }
   .done-screen .title{ font-family:'Cormorant Garamond', serif; font-size:28px; color:var(--signal-bright); }
   .done-screen .sub{ margin-top:10px; font-family:'IBM Plex Mono'; font-size:11px; color:var(--ash); }
+  .done-screen .bonus{ margin-top:8px; font-family:'IBM Plex Mono'; font-size:10px; color:var(--signal-bright); letter-spacing:.06em; }
+  .done-screen .to-dash{ margin-top:18px; background:none; font-family:'IBM Plex Mono'; font-size:9px; letter-spacing:.12em; color:var(--signal-bright); border:1px solid var(--hairline); border-radius:14px; padding:8px 14px; cursor:pointer; }
 
   footer{ position:relative; z-index:2; border-top:1px solid var(--hairline); padding:14px 16px calc(18px + env(safe-area-inset-bottom)); }
   .ratings{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--hairline); max-width:520px; margin:0 auto; border:1px solid var(--hairline); }
@@ -93,6 +108,67 @@
   .sheet-title{ font-family:'IBM Plex Mono'; font-size:10px; letter-spacing:.08em; color:var(--signal-bright); text-transform:uppercase; margin-bottom:8px; }
   .sheet-body{ font-size:14px; line-height:1.6; color:var(--bone); }
   .sheet-close{ margin-top:16px; text-align:center; font-family:'IBM Plex Mono'; font-size:10px; color:var(--ash); border:1px solid var(--hairline); border-radius:14px; padding:8px; }
+
+  /* level-up toast */
+  .toast{ position:fixed; left:50%; top:calc(70px + env(safe-area-inset-top)); transform:translate(-50%,-8px); z-index:20; background:var(--surface-raised); border:1px solid var(--signal-dim); border-radius:3px; padding:10px 16px; text-align:center; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; }
+  .toast.show{ opacity:1; transform:translate(-50%,0); }
+  .toast .t1{ font-family:'IBM Plex Mono'; font-size:9px; letter-spacing:.16em; color:var(--ash); }
+  .toast .t2{ margin-top:3px; font-family:'Cormorant Garamond', serif; font-size:22px; color:var(--signal-bright); }
+
+  /* ---------- Dashboard ---------- */
+  .dash{ position:relative; z-index:2; flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:14px 18px calc(28px + env(safe-area-inset-bottom)); display:none; }
+  .dash.show{ display:block; }
+  .dash-inner{ max-width:520px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+  .panel{ background:var(--surface); border:1px solid var(--hairline); border-radius:3px; padding:14px 16px; }
+  .panel-title{ font-family:'IBM Plex Mono'; font-size:9px; letter-spacing:.14em; color:var(--ash); text-transform:uppercase; margin-bottom:10px; display:flex; justify-content:space-between; gap:8px; }
+  .panel-title .aside{ color:var(--ash-dim); letter-spacing:.06em; }
+
+  .lvl-row{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+  .lvl-big{ font-family:'Cormorant Garamond', serif; font-size:34px; line-height:1; color:var(--bone); }
+  .lvl-big em{ font-style:italic; color:var(--signal-bright); font-size:22px; margin-left:8px; }
+  .lvl-xp{ font-family:'IBM Plex Mono'; font-size:10px; color:var(--ash); white-space:nowrap; }
+  .bar{ height:3px; background:var(--hairline); position:relative; overflow:hidden; margin-top:12px; }
+  .bar > div{ position:absolute; left:0; top:0; bottom:0; background:linear-gradient(90deg, var(--signal-dim), var(--signal)); }
+  .lvl-next{ margin-top:7px; font-family:'IBM Plex Mono'; font-size:9px; color:var(--ash-dim); letter-spacing:.04em; }
+
+  .kpis{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--hairline); border:1px solid var(--hairline); border-radius:3px; overflow:hidden; }
+  .kpi{ background:var(--surface); padding:12px 6px 10px; text-align:center; }
+  .kpi .v{ font-family:'Cormorant Garamond', serif; font-size:26px; line-height:1; color:var(--bone); }
+  .kpi .l{ margin-top:6px; font-family:'IBM Plex Mono'; font-size:8px; letter-spacing:.1em; color:var(--ash); text-transform:uppercase; }
+
+  .focus-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 0; border-top:1px solid var(--hairline); }
+  .focus-row:first-of-type{ border-top:none; padding-top:2px; }
+  .focus-word{ font-family:'Cormorant Garamond', serif; font-size:19px; color:var(--bone); line-height:1.15; }
+  .focus-en{ font-size:11px; color:var(--ash); margin-top:2px; }
+  .tag{ font-family:'IBM Plex Mono'; font-size:8px; letter-spacing:.08em; padding:3px 6px; border-radius:2px; border:1px solid var(--hairline); color:var(--ash); white-space:nowrap; text-transform:uppercase; }
+  .tag.alarm{ color:#e0707e; border-color:var(--alarm-dim); background:rgba(77,16,21,.35); }
+  .tag.good{ color:var(--signal-bright); border-color:var(--signal-dim); background:rgba(41,70,51,.35); }
+  .tag.dim{ color:var(--ash-dim); }
+  .empty{ font-size:12px; color:var(--ash); line-height:1.5; }
+
+  .sec-row{ display:grid; grid-template-columns:1fr 54px 74px; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--hairline); }
+  .sec-row:first-of-type{ border-top:none; padding-top:2px; }
+  .sec-name{ font-size:12px; color:var(--bone); }
+  .sec-name small{ display:block; font-family:'IBM Plex Mono'; font-size:8px; color:var(--ash-dim); letter-spacing:.06em; margin-top:2px; }
+  .sec-bar{ height:3px; background:var(--hairline); position:relative; overflow:hidden; }
+  .sec-bar > div{ position:absolute; left:0; top:0; bottom:0; }
+  .sec-row .tag{ justify-self:end; }
+
+  .stack{ display:flex; height:6px; border-radius:1px; overflow:hidden; background:var(--hairline); margin-bottom:8px; }
+  .stack > div{ height:100%; }
+  .legend{ display:flex; flex-wrap:wrap; gap:4px 14px; font-family:'IBM Plex Mono'; font-size:9px; color:var(--ash); }
+  .legend i{ display:inline-block; width:7px; height:7px; border-radius:1px; margin-right:5px; vertical-align:-1px; }
+
+  .chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+  .chip{ font-family:'Cormorant Garamond', serif; font-size:15px; color:var(--signal-bright); border:1px solid var(--signal-dim); border-radius:2px; padding:2px 8px; }
+  .chips-label{ margin-top:12px; font-family:'IBM Plex Mono'; font-size:9px; color:var(--ash); letter-spacing:.06em; }
+
+  .spark{ display:flex; align-items:flex-end; gap:3px; height:46px; }
+  .spark > div{ flex:1; background:var(--signal); min-height:1px; border-radius:1px 1px 0 0; opacity:.85; }
+  .spark > div.zero{ background:var(--hairline); opacity:1; }
+  .spark > div.today{ background:var(--signal-bright); }
+  .spark-axis{ display:flex; justify-content:space-between; margin-top:5px; font-family:'IBM Plex Mono'; font-size:8px; color:var(--ash-dim); }
+  .dash-foot{ text-align:center; font-family:'IBM Plex Mono'; font-size:8px; color:var(--ash-dim); letter-spacing:.06em; line-height:1.6; padding:4px 0 2px; }
 </style>
 </head>
 <body>
@@ -103,10 +179,16 @@
     <div class="tricolor"><span></span><span></span><span></span></div>
   </div>
   <div class="header-right">
+    <button class="lvl-chip" id="lvlChip" aria-label="Open dashboard"><span class="lvl-text" id="lvlText">LV 1</span><span class="lvl-track"><span class="lvl-fill" id="lvlFill"></span></span></button>
     <button class="dir-toggle mono" id="hintToggle">HINTS ON</button>
     <button class="dir-toggle mono" id="dirToggle">IT → EN</button>
   </div>
 </header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="review">REVIEW</button>
+  <button class="tab" data-tab="dash">DASHBOARD</button>
+</nav>
 
 <div class="sections-row" id="sectionsRow">
   <span class="sections-label">STUDY</span>
@@ -118,13 +200,14 @@
   <button class="sec-chip all" data-section="all">ALL</button>
 </div>
 
-<div class="meter-row">
+<div class="meter-row" id="meterRow">
   <span class="meter-label mono" id="cardCount">0 / 0</span>
   <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
   <span class="meter-label mono" id="streakLabel">streak 0</span>
+  <span class="xp-pop" id="xpPop"></span>
 </div>
 
-<main>
+<main id="reviewView">
   <div class="card-wrap" id="cardWrap">
     <div class="card" id="card" data-id="">
       <div class="scan"></div>
@@ -139,10 +222,16 @@
   <div class="done-screen" id="doneScreen">
     <div class="title">All caught up</div>
     <div class="sub" id="doneSub">nothing due right now</div>
+    <div class="bonus" id="doneBonus"></div>
+    <button class="to-dash" id="toDash">VIEW DASHBOARD</button>
   </div>
 </main>
 
-<footer>
+<section class="dash" id="dashView">
+  <div class="dash-inner" id="dashInner"></div>
+</section>
+
+<footer id="reviewFooter">
   <div class="ratings" id="ratingsRow">
     <button class="rate-btn again" data-grade="1" disabled><span class="rate-label">Again</span><span class="rate-interval mono" id="intAgain">&lt;1d</span></button>
     <button class="rate-btn" data-grade="2" disabled><span class="rate-label">Hard</span><span class="rate-interval mono" id="intHard">-</span></button>
@@ -160,6 +249,8 @@
     <div class="sheet-close mono" id="sheetClose">CLOSE</div>
   </div>
 </div>
+
+<div class="toast" id="toast"><div class="t1" id="toastT1">LEVEL UP</div><div class="t2" id="toastT2"></div></div>
 
 <script>
 /* ---------- FSRS engine (simplified, published default weights) ---------- */
@@ -420,6 +511,9 @@ const STORE_KEY = 'ripasso_fsrs_v2';   /* v2: Paul Noble core review deck */
 const STATS_KEY = 'ripasso_stats_v1';
 const DIR_KEY = 'ripasso_direction_v1';
 const SECTIONS_KEY = 'ripasso_sections_v1';
+const LOG_KEY = 'ripasso_log_v1';          // review history: [cardId, grade, timestampMs, wasNew]
+const PROGRESS_KEY = 'ripasso_progress_v1'; // XP + bonus bookkeeping
+const LOG_MAX = 20000;                      // ~1 MB ceiling; oldest entries drop first
 
 function loadFsrsState(){
   try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e){ return {}; }
@@ -430,10 +524,22 @@ function loadStats(){
   catch(e){ return { streak:0, lastActiveDate:null, totalReviews:0, totalLapses:0 }; }
 }
 function saveStats(s){ localStorage.setItem(STATS_KEY, JSON.stringify(s)); }
+function loadLog(){
+  try{ const l = JSON.parse(localStorage.getItem(LOG_KEY)); return Array.isArray(l) ? l : []; } catch(e){ return []; }
+}
+function saveLog(l){
+  if(l.length > LOG_MAX) l.splice(0, l.length - LOG_MAX);
+  try{ localStorage.setItem(LOG_KEY, JSON.stringify(l)); } catch(e){ /* quota: keep app running */ }
+}
+function loadProgress(){
+  try{ return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || null; } catch(e){ return null; }
+}
+function saveProgress(p){ localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); }
 
 let fsrsState = loadFsrsState();
 let stats = loadStats();
 let direction = localStorage.getItem(DIR_KEY) || 'IT';
+let reviewLog = loadLog();
 
 function loadSections(){
   try{
@@ -446,6 +552,58 @@ let activeSections = loadSections();
 function saveSections(){ localStorage.setItem(SECTIONS_KEY, JSON.stringify(activeSections)); }
 
 DECK.forEach(c=>{ if(!fsrsState[c.id]) fsrsState[c.id] = { difficulty:null, stability:null, due:null, last_reviewed:null, lapses:0 }; });
+
+/* ---------- XP + levels ---------- */
+// XP per rating. Recalling (Good/Easy) pays most; Again still pays a little so a hard
+// session never feels like a loss. Easy is only +2 over Good so there's no reason to inflate it.
+const XP_BY_GRADE = { 1:3, 2:7, 3:10, 4:12 };
+const XP_NEW_CARD = 5;          // first time a card is ever graded
+const XP_CLEAR_BASE = 20;       // finishing the day's queue (once per day)
+const XP_CLEAR_PER_STREAK = 2;  // +2 per streak day, capped
+const XP_CLEAR_STREAK_CAP = 10;
+
+const RANKS = [
+  [1,'Principiante'], [3,'Studente'], [6,'Apprendista'], [10,'Viaggiatore'],
+  [15,'Conversatore'], [22,'Esperto'], [30,'Maestro'], [40,'Madrelingua']
+];
+// XP to go from level L to L+1 = 100 + 50*(L-1). Cumulative XP to reach level L:
+function xpForLevel(L){ const n = L-1; return 100*n + 25*n*(n-1); }
+function levelInfo(xp){
+  let L = 1;
+  while(xpForLevel(L+1) <= xp) L++;
+  const base = xpForLevel(L), next = xpForLevel(L+1);
+  let rank = RANKS[0][1], nextRank = null;
+  for(const [lv,name] of RANKS){ if(L >= lv) rank = name; else { nextRank = { level:lv, name }; break; } }
+  return { level:L, rank, into: xp - base, span: next - base, toNext: next - xp, pct: (xp-base)/(next-base), nextRank };
+}
+function xpForReview(g, wasNew){ return XP_BY_GRADE[g] + (wasNew ? XP_NEW_CARD : 0); }
+function clearBonus(streak){ return XP_CLEAR_BASE + XP_CLEAR_PER_STREAK*Math.min(streak||0, XP_CLEAR_STREAK_CAP); }
+
+// One-time migration: reviews done before this update have no rating history,
+// so credit them at the average rate (Good for passes, Again for lapses). Nothing is wiped.
+function migrateProgress(p, st){
+  if(p && p.version === 1) return p;
+  const total = st.totalReviews || 0, lapses = st.totalLapses || 0;
+  return {
+    version: 1,
+    xp: Math.max(0, total - lapses)*XP_BY_GRADE[3] + lapses*XP_BY_GRADE[1],
+    legacyReviews: total,
+    trackingSince: new Date().toISOString(),
+    lastClearDay: null
+  };
+}
+let progress = migrateProgress(loadProgress(), stats);
+saveProgress(progress);
+
+/* ---------- Dates ---------- */
+function dayKey(d){ const x = new Date(d); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); }
+function dayIndex(d){ const x = new Date(d); return Math.round(new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime()/86400000); } // calendar-day number, DST-safe
+// Streak shown to the user: drops to 0 once a full calendar day is missed.
+function currentStreak(st, now){
+  if(!st.lastActiveDate) return 0;
+  const gap = dayIndex(now) - dayIndex(st.lastActiveDate);
+  return gap <= 1 ? (st.streak||0) : 0;
+}
 
 /* ---------- Queue ---------- */
 function isSameDay(a,b){ return a.toDateString() === b.toDateString(); }
@@ -474,6 +632,9 @@ let queue = buildQueue();
 let sessionTotal = queue.length;
 let qi = 0;
 let revealed = false;
+let sessionReviews = 0;
+let lastBonus = 0;
+let activeTab = 'review';
 
 /* ---------- DOM refs ---------- */
 const card=document.getElementById('card'), cardWrap=document.getElementById('cardWrap'), doneScreen=document.getElementById('doneScreen'), doneSub=document.getElementById('doneSub');
@@ -483,8 +644,37 @@ const rateBtns=document.querySelectorAll('.rate-btn'), ratingsRow=document.getEl
 const helpFab=document.getElementById('helpFab'), sheetOverlay=document.getElementById('sheetOverlay'), sheetTitle=document.getElementById('sheetTitle'), sheetBody=document.getElementById('sheetBody'), sheetClose=document.getElementById('sheetClose');
 const dirToggle=document.getElementById('dirToggle');
 const intAgain=document.getElementById('intAgain'), intHard=document.getElementById('intHard'), intGood=document.getElementById('intGood'), intEasy=document.getElementById('intEasy');
+const doneBonus=document.getElementById('doneBonus');
+const lvlText=document.getElementById('lvlText'), lvlFill=document.getElementById('lvlFill'), lvlChip=document.getElementById('lvlChip');
+const xpPop=document.getElementById('xpPop'), toast=document.getElementById('toast'), toastT2=document.getElementById('toastT2');
+const reviewView=document.getElementById('reviewView'), dashView=document.getElementById('dashView'), dashInner=document.getElementById('dashInner');
+const meterRow=document.getElementById('meterRow'), reviewFooter=document.getElementById('reviewFooter');
+const tabBtns=document.querySelectorAll('.tab');
+const sectionsRow=document.getElementById('sectionsRow'), hintToggleBtn=document.getElementById('hintToggle');
 
 function cardById(id){ return DECK.find(c=>c.id===id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+
+function renderLevel(){
+  const li = levelInfo(progress.xp);
+  lvlText.textContent = 'LV ' + li.level;
+  lvlFill.style.width = (li.pct*100).toFixed(1) + '%';
+}
+
+function addXp(amount){
+  const before = levelInfo(progress.xp).level;
+  progress.xp += amount;
+  saveProgress(progress);
+  const after = levelInfo(progress.xp);
+  renderLevel();
+  xpPop.textContent = '+' + amount + ' XP';
+  xpPop.classList.remove('go'); void xpPop.offsetWidth; xpPop.classList.add('go');
+  if(after.level > before){
+    toastT2.textContent = 'Livello ' + after.level + ' · ' + after.rank;
+    toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'), 2200);
+  }
+}
 
 function renderCard(){
   if(qi >= queue.length){
@@ -495,6 +685,14 @@ function renderCard(){
     doneSub.textContent = nd ? ('next card due ' + nd.toLocaleDateString()) : 'add more cards to keep going';
     cardCount.textContent = `${sessionTotal} / ${sessionTotal}`;
     meterFill.style.width = '100%';
+    // Queue-cleared bonus, once per calendar day, only if something was reviewed this session
+    const today = dayKey(new Date());
+    if(sessionReviews > 0 && progress.lastClearDay !== today){
+      lastBonus = clearBonus(stats.streak);
+      progress.lastClearDay = today;
+      addXp(lastBonus);
+    }
+    doneBonus.textContent = lastBonus ? `+${lastBonus} XP · queue cleared` : '';
     return;
   }
   cardWrap.style.display = '';
@@ -550,8 +748,12 @@ function grade(g){
   if(!revealed || qi >= queue.length) return;
   const c = cardById(queue[qi]);
   const now = new Date();
+  const wasNew = !fsrsState[c.id].stability;
   scheduleCard(fsrsState[c.id], g, now);
   saveFsrsState(fsrsState);
+
+  reviewLog.push([c.id, g, now.getTime(), wasNew ? 1 : 0]);
+  saveLog(reviewLog);
 
   stats.totalReviews += 1;
   if(g === 1){
@@ -562,6 +764,9 @@ function grade(g){
   bumpStreak();
   saveStats(stats);
   streakLabel.textContent = 'streak ' + stats.streak;
+
+  sessionReviews += 1;
+  addXp(xpForReview(g, wasNew));
 
   qi += 1;
   setTimeout(renderCard, 120);
@@ -577,12 +782,207 @@ function openHelp(){
 }
 function closeHelp(){ sheetOverlay.classList.remove('open'); }
 
+/* ---------- Dashboard analytics (pure; reads fsrsState + log) ---------- */
+const DAY = 86400000;
+function computeDashboard(deck, sections, fsrs, log, st, prog, now){
+  const nowMs = now.getTime();
+  const per = {};
+  deck.forEach(c=>{ per[c.id] = { n:0, g:[0,0,0,0,0], last:null, lastTwo:[] }; });
+  log.forEach(([id,g])=>{
+    const p = per[id]; if(!p) return;
+    p.n++; p.g[g]++; p.last = g; p.lastTwo.push(g); if(p.lastTwo.length > 2) p.lastTwo.shift();
+  });
+
+  // Card state buckets from FSRS stability (≈ interval in days at 90% retention)
+  const buckets = { fresh:0, learning:0, solid:0, mastered:0 };
+  const stateOf = c=>{
+    const f = fsrs[c.id] || {};
+    if(!f.last_reviewed || !f.stability) return 'fresh';
+    if(f.stability < 7) return 'learning';
+    if(f.stability < 21) return 'solid';
+    return 'mastered';
+  };
+  deck.forEach(c=>{ buckets[stateOf(c)]++; });
+
+  // Due now
+  const dueNow = deck.filter(c=>{ const f = fsrs[c.id]; return !f || !f.due || new Date(f.due).getTime() <= nowMs; }).length;
+  const dueSeen = deck.filter(c=>{ const f = fsrs[c.id]; return f && f.due && new Date(f.due).getTime() <= nowMs; }).length;
+
+  // Windows
+  const since7 = nowMs - 7*DAY, since30 = nowMs - 30*DAY;
+  const last30 = log.filter(e=>e[2] >= since30);
+  const reviews7 = log.filter(e=>e[2] >= since7).length;
+  const mix = [0,0,0,0,0]; last30.forEach(e=>mix[e[1]]++);
+  const recallBase = last30.filter(e=>!e[3]);                 // exclude first-ever sightings
+  const retention = recallBase.length >= 10 ? Math.round(100*recallBase.filter(e=>e[1] > 1).length/recallBase.length) : null;
+
+  // Easy: cards whose most recent rating is Easy
+  const easyCards = deck.filter(c=>per[c.id].last === 4);
+  const easyTotal = log.filter(e=>e[1] === 4).length;
+
+  // Focus next: weakest seen cards
+  const focus = [];
+  deck.forEach(c=>{
+    const f = fsrs[c.id] || {}; if(!f.last_reviewed) return;
+    const p = per[c.id];
+    const lapses = f.lapses || 0;
+    const overdueDays = f.due ? Math.floor((nowMs - new Date(f.due).getTime())/DAY) : 0;
+    let score = 0, reason = null, tone = '';
+    if(lapses >= 4){ score += 10; reason = `leech · ${lapses} misses`; tone = 'alarm'; }
+    if(p.last === 1){ score += 6; reason = reason || 'last: again'; tone = tone || 'alarm'; }
+    else if(p.last === 2){ score += 3; reason = reason || (p.lastTwo.every(x=>x===2) && p.lastTwo.length===2 ? 'hard ×2' : 'last: hard'); }
+    score += lapses*1.5;
+    if(overdueDays >= 2){ score += Math.min(overdueDays, 10)*0.5; reason = reason || `overdue ${overdueDays}d`; }
+    if(f.stability && f.stability < 2 && !reason){ score += 1; reason = 'not sticking yet'; }
+    if(score > 0 && reason) focus.push({ id:c.id, it:c.front_it, en:c.back_en, section:c.section, score, reason, tone });
+  });
+  focus.sort((a,b)=>b.score-a.score);
+
+  // Sections: coverage + status
+  const secRows = Object.keys(sections).map(sid=>{
+    const cards = deck.filter(c=>c.section === sid);
+    const seen = cards.filter(c=>(fsrs[c.id]||{}).last_reviewed).length;
+    const mastered = cards.filter(c=>{ const s = stateOf(c); return s === 'solid' || s === 'mastered'; }).length;
+    let rev = 0, miss = 0, leech = 0, lastMiss = 0;
+    cards.forEach(c=>{ const p = per[c.id]; rev += p.n; miss += p.g[1]; if(p.last === 1) lastMiss++; if(((fsrs[c.id]||{}).lapses||0) >= 4) leech++; });
+    const lapseTotal = cards.reduce((a,c)=>a + ((fsrs[c.id]||{}).lapses||0), 0);
+    const missRate = rev >= 5 ? miss/rev : (seen ? lapseTotal/Math.max(seen,1)/3 : 0);
+    let status, tone;
+    if(seen === 0){ status = 'untouched'; tone = 'dim'; }
+    else if(leech > 0 || missRate >= 0.25 || lastMiss >= Math.max(2, Math.ceil(cards.length/3))){ status = 'focus'; tone = 'alarm'; }
+    else if(seen < cards.length){ status = `${cards.length-seen} new`; tone = ''; }
+    else if(mastered/cards.length >= 0.6){ status = 'strong'; tone = 'good'; }
+    else { status = 'building'; tone = ''; }
+    const name = sections[sid].title.replace(/^Section \d+ · /, '');
+    return { sid, name, total:cards.length, seen, mastered, status, tone };
+  });
+
+  // 14-day activity
+  const todayIdx = dayIndex(now);
+  const days = [];
+  for(let i=13;i>=0;i--) days.push({ idx: todayIdx - i, n:0 });
+  log.forEach(e=>{ const d = days.find(x=>x.idx === dayIndex(e[2])); if(d) d.n++; });
+
+  return {
+    level: levelInfo(prog.xp), xp: prog.xp,
+    streak: currentStreak(st, now), dueNow, dueSeen, reviews7, retention,
+    buckets, mix, mixTotal: last30.length,
+    easyCards, easyTotal,
+    focus: focus.slice(0,5), focusMore: Math.max(0, focus.length-5),
+    sections: secRows, untouched: secRows.filter(s=>s.seen===0).length,
+    days, logCount: log.length, legacyReviews: prog.legacyReviews||0, trackingSince: prog.trackingSince,
+    seenTotal: deck.length - buckets.fresh, deckTotal: deck.length
+  };
+}
+
+function renderDashboard(){
+  const D = computeDashboard(DECK, SECTIONS, fsrsState, reviewLog, stats, progress, new Date());
+  // 'Due now' follows the STUDY section filter, so it matches what the review queue will show
+  D.dueNow = DECK.filter(c=>{ if(!activeSections.includes(c.section)) return false; const f = fsrsState[c.id]; return !f.due || new Date(f.due) <= new Date(); }).length;
+  const L = D.level;
+  const nextRankLine = L.nextRank ? ` · ${L.nextRank.name} at LV ${L.nextRank.level}` : '';
+  const pct = n => D.mixTotal ? Math.round(100*n/D.mixTotal) : 0;
+
+  const focusHtml = D.focus.length
+    ? D.focus.map(f=>`<div class="focus-row"><div><div class="focus-word">${esc(f.it)}</div><div class="focus-en">${esc(f.en)} · §${f.section}</div></div><span class="tag ${f.tone}">${esc(f.reason)}</span></div>`).join('')
+      + (D.focusMore ? `<div class="dash-foot" style="text-align:left;padding-top:8px">+${D.focusMore} more flagged</div>` : '')
+    : `<div class="empty">${D.seenTotal ? 'Nothing weak right now. Keep clearing the daily queue.' : 'Review a few cards and your weak spots show up here.'}</div>`;
+
+  const secHtml = D.sections.map(s=>{
+    const w = s.total ? (100*s.seen/s.total) : 0, wm = s.total ? (100*s.mastered/s.total) : 0;
+    return `<div class="sec-row"><div class="sec-name">§${s.sid} ${esc(s.name)}<small>${s.seen}/${s.total} SEEN · ${s.mastered} SOLID</small></div>`
+      + `<div class="sec-bar"><div style="width:${w}%;background:var(--signal-dim)"></div><div style="width:${wm}%;background:var(--signal)"></div></div>`
+      + `<span class="tag ${s.tone}">${esc(s.status)}</span></div>`;
+  }).join('');
+
+  const B = D.buckets, T = D.deckTotal;
+  const seg = (n,color)=> n ? `<div style="width:${100*n/T}%;background:${color}"></div>` : '';
+
+  const maxDay = Math.max(1, ...D.days.map(d=>d.n));
+  const sparkHtml = D.days.map((d,i)=>`<div class="${d.n? '' : 'zero'} ${i===13?'today':''}" style="height:${d.n ? Math.max(8, 100*d.n/maxDay) : 4}%" title="${d.n} reviews"></div>`).join('');
+  const activeDays = D.days.filter(d=>d.n).length;
+
+  const easyHtml = D.easyCards.length
+    ? `<div class="chips-label">LAST RATED EASY · ${D.easyCards.length} CARDS</div><div class="chips">${D.easyCards.slice(0,24).map(c=>`<span class="chip">${esc(c.front_it)}</span>`).join('')}${D.easyCards.length > 24 ? `<span class="chip" style="color:var(--ash)">+${D.easyCards.length-24} more</span>` : ''}</div>`
+    : `<div class="chips-label">No cards rated Easy yet${D.logCount ? '' : ' (tracking starts with your next review)'}.</div>`;
+
+  const since = D.trackingSince ? new Date(D.trackingSince).toLocaleDateString(undefined,{month:'short', day:'numeric', year:'numeric'}) : '';
+  const footLine = D.legacyReviews ? `${D.legacyReviews} earlier reviews counted toward XP. Rating history tracked since ${since}.` : `Tracking since ${since}.`;
+
+  dashInner.innerHTML = `
+    <div class="panel">
+      <div class="panel-title"><span>Level</span><span class="aside">${D.xp.toLocaleString()} XP total</span></div>
+      <div class="lvl-row"><div class="lvl-big">${L.level}<em>${esc(L.rank)}</em></div><div class="lvl-xp">${L.into} / ${L.span} XP</div></div>
+      <div class="bar"><div style="width:${(L.pct*100).toFixed(1)}%"></div></div>
+      <div class="lvl-next">${L.toNext} XP to LV ${L.level+1}${nextRankLine}</div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="v">${D.streak}</div><div class="l">Streak</div></div>
+      <div class="kpi"><div class="v">${D.dueNow}</div><div class="l">Due now</div></div>
+      <div class="kpi"><div class="v">${D.reviews7}</div><div class="l">Reviews 7d</div></div>
+      <div class="kpi"><div class="v">${D.retention === null ? '—' : D.retention + '%'}</div><div class="l">Recall 30d</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span>Focus next</span><span class="aside">${D.focus.length ? 'weakest first' : ''}</span></div>
+      ${focusHtml}
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span>Sections</span><span class="aside">${D.untouched ? D.untouched + ' untouched' : D.seenTotal + '/' + T + ' cards seen'}</span></div>
+      ${secHtml}
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span>Deck & ratings</span><span class="aside">last 30d · ${D.mixTotal} reviews</span></div>
+      <div class="stack">${seg(B.mastered,'var(--signal-bright)')}${seg(B.solid,'var(--signal)')}${seg(B.learning,'var(--signal-dim)')}</div>
+      <div class="legend"><span><i style="background:var(--signal-bright)"></i>Mastered ${B.mastered}</span><span><i style="background:var(--signal)"></i>Solid ${B.solid}</span><span><i style="background:var(--signal-dim)"></i>Learning ${B.learning}</span><span><i style="background:var(--hairline)"></i>New ${B.fresh}</span></div>
+      <div class="stack" style="margin-top:14px">${D.mixTotal ? `<div style="width:${pct(D.mix[1])}%;background:var(--alarm)"></div><div style="width:${pct(D.mix[2])}%;background:var(--ash-dim)"></div><div style="width:${pct(D.mix[3])}%;background:var(--signal)"></div><div style="width:${pct(D.mix[4])}%;background:var(--signal-bright)"></div>` : ''}</div>
+      <div class="legend"><span><i style="background:var(--alarm)"></i>Again ${pct(D.mix[1])}%</span><span><i style="background:var(--ash-dim)"></i>Hard ${pct(D.mix[2])}%</span><span><i style="background:var(--signal)"></i>Good ${pct(D.mix[3])}%</span><span><i style="background:var(--signal-bright)"></i>Easy ${pct(D.mix[4])}%</span></div>
+      ${easyHtml}
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span>Last 14 days</span><span class="aside">${activeDays}/14 days active</span></div>
+      <div class="spark">${sparkHtml}</div>
+      <div class="spark-axis"><span>2 WK AGO</span><span>TODAY</span></div>
+    </div>
+
+    <div class="dash-foot">${esc(footLine)}<br>Solid = remembered for 1–3 weeks · Mastered = 3+ weeks</div>
+  `;
+}
+
+/* ---------- Tabs ---------- */
+function setTab(t){
+  activeTab = t;
+  tabBtns.forEach(b=>b.classList.toggle('active', b.dataset.tab === t));
+  const dash = t === 'dash';
+  reviewView.style.display = dash ? 'none' : '';
+  meterRow.style.display = dash ? 'none' : '';
+  sectionsRow.style.display = dash ? 'none' : '';
+  hintToggleBtn.style.visibility = dash ? 'hidden' : '';
+  reviewFooter.style.display = dash ? 'none' : '';
+  dirToggle.style.visibility = dash ? 'hidden' : '';
+  dashView.classList.toggle('show', dash);
+  if(dash){ renderDashboard(); dashView.scrollTop = 0; }
+  else if(qi >= queue.length){
+    // Coming back to Review after the queue was cleared: pick up anything that came due since.
+    const fresh = buildQueue();
+    if(fresh.length){ queue = fresh; sessionTotal = fresh.length; qi = 0; lastBonus = 0; renderCard(); }
+  }
+}
+tabBtns.forEach(b=>b.addEventListener('click', ()=>setTab(b.dataset.tab)));
+lvlChip.addEventListener('click', ()=>setTab(activeTab === 'dash' ? 'review' : 'dash'));
+document.getElementById('toDash').addEventListener('click', ()=>setTab('dash'));
+
 card.addEventListener('click', (e)=>{ if(e.target === helpFab) return; reveal(); });
 helpFab.addEventListener('click', (e)=>{ e.stopPropagation(); openHelp(); });
 sheetClose.addEventListener('click', closeHelp);
 sheetOverlay.addEventListener('click', (e)=>{ if(e.target === sheetOverlay) closeHelp(); });
 
 document.addEventListener('keydown', (e)=>{
+  if(activeTab !== 'review') return;
   if(e.code === 'Space'){ e.preventDefault(); reveal(); }
   if(['1','2','3','4'].includes(e.key)) grade(Number(e.key));
 });
@@ -629,6 +1029,7 @@ function restartSession(){
   queue = buildQueue();
   sessionTotal = queue.length;
   qi = 0;
+  lastBonus = 0;
   renderCard();
 }
 
@@ -650,7 +1051,8 @@ secChips.forEach(chip=>{
 });
 renderChips();
 
-streakLabel.textContent = 'streak ' + (stats.streak || 0);
+streakLabel.textContent = 'streak ' + currentStreak(stats, new Date());
+renderLevel();
 renderCard();
 
 if('serviceWorker' in navigator){
