@@ -1,0 +1,14 @@
+{
+  "appId": "io.github.bonjobuildz.ripasso",
+  "appName": "Ripasso",
+  "webDir": "www",
+  "backgroundColor": "#0A0C0B",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0A0C0B",
+    "limitsNavigationsToAppBoundDomains": true
+  },
+  "plugins": {
+    "LocalNotifications": { "iconColor": "#4F9468" }
+  }
+}

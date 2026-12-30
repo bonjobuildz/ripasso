@@ -1,0 +1,24 @@
+{
+  "name": "ripasso-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Native iOS build of Ripasso (Capacitor)",
+  "scripts": {
+    "build": "node scripts/build-www.mjs",
+    "sync": "npm run build && npx cap sync ios",
+    "open": "npx cap open ios",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "9.2.1",
+    "@capacitor/ios": "9.2.1",
+    "@capacitor/local-notifications": "9.0.1",
+    "@capacitor/preferences": "9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1",
+    "@fontsource/cormorant-garamond": "^5.0.0",
+    "@fontsource/ibm-plex-mono": "^5.0.0",
+    "@fontsource/inter": "^5.0.0"
+  }
+}
