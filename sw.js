@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ripasso-cache-v5';
+const CACHE_NAME = 'ripasso-cache-v6';
 const ASSETS = [
   './',
   './index.html',

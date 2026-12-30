@@ -15,6 +15,7 @@
     --bone:#E8E4D9; --ash:#7A8479; --ash-dim:#4A5248;
     --signal:#4F9468; --signal-bright:#7FBE96; --signal-dim:#294633;
     --alarm:#A61C2E; --alarm-dim:#4d1015; --flag-white:#F2F0E8;
+    --d-muted:#A3ABA1; --d-track:#232A21; --d-warn:#E08A92;
   }
   *{ box-sizing:border-box; margin:0; padding:0; }
   html,body{ height:100%; background:var(--void); color:var(--bone); font-family:'Inter',sans-serif; overflow:hidden; }
@@ -115,60 +116,40 @@
   .toast .t1{ font-family:'IBM Plex Mono'; font-size:9px; letter-spacing:.16em; color:var(--ash); }
   .toast .t2{ margin-top:3px; font-family:'Cormorant Garamond', serif; font-size:22px; color:var(--signal-bright); }
 
-  /* ---------- Dashboard ---------- */
-  .dash{ position:relative; z-index:2; flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:14px 18px calc(28px + env(safe-area-inset-bottom)); display:none; }
+  /* ---------- Dashboard (calm layout: no scanlines, larger type, fewer panels) ---------- */
+  body.dash-mode::before, body.dash-mode::after{ display:none; }
+  .dash{ position:relative; z-index:2; flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:22px 20px calc(32px + env(safe-area-inset-bottom)); display:none; }
   .dash.show{ display:block; }
-  .dash-inner{ max-width:520px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
-  .panel{ background:var(--surface); border:1px solid var(--hairline); border-radius:3px; padding:14px 16px; }
-  .panel-title{ font-family:'IBM Plex Mono'; font-size:9px; letter-spacing:.14em; color:var(--ash); text-transform:uppercase; margin-bottom:10px; display:flex; justify-content:space-between; gap:8px; }
-  .panel-title .aside{ color:var(--ash-dim); letter-spacing:.06em; }
-
-  .lvl-row{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
-  .lvl-big{ font-family:'Cormorant Garamond', serif; font-size:34px; line-height:1; color:var(--bone); }
-  .lvl-big em{ font-style:italic; color:var(--signal-bright); font-size:22px; margin-left:8px; }
-  .lvl-xp{ font-family:'IBM Plex Mono'; font-size:10px; color:var(--ash); white-space:nowrap; }
-  .bar{ height:3px; background:var(--hairline); position:relative; overflow:hidden; margin-top:12px; }
-  .bar > div{ position:absolute; left:0; top:0; bottom:0; background:linear-gradient(90deg, var(--signal-dim), var(--signal)); }
-  .lvl-next{ margin-top:7px; font-family:'IBM Plex Mono'; font-size:9px; color:var(--ash-dim); letter-spacing:.04em; }
-
-  .kpis{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--hairline); border:1px solid var(--hairline); border-radius:3px; overflow:hidden; }
-  .kpi{ background:var(--surface); padding:12px 6px 10px; text-align:center; }
-  .kpi .v{ font-family:'Cormorant Garamond', serif; font-size:26px; line-height:1; color:var(--bone); }
-  .kpi .l{ margin-top:6px; font-family:'IBM Plex Mono'; font-size:8px; letter-spacing:.1em; color:var(--ash); text-transform:uppercase; }
-
-  .focus-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 0; border-top:1px solid var(--hairline); }
-  .focus-row:first-of-type{ border-top:none; padding-top:2px; }
-  .focus-word{ font-family:'Cormorant Garamond', serif; font-size:19px; color:var(--bone); line-height:1.15; }
-  .focus-en{ font-size:11px; color:var(--ash); margin-top:2px; }
-  .tag{ font-family:'IBM Plex Mono'; font-size:8px; letter-spacing:.08em; padding:3px 6px; border-radius:2px; border:1px solid var(--hairline); color:var(--ash); white-space:nowrap; text-transform:uppercase; }
-  .tag.alarm{ color:#e0707e; border-color:var(--alarm-dim); background:rgba(77,16,21,.35); }
-  .tag.good{ color:var(--signal-bright); border-color:var(--signal-dim); background:rgba(41,70,51,.35); }
-  .tag.dim{ color:var(--ash-dim); }
-  .empty{ font-size:12px; color:var(--ash); line-height:1.5; }
-
-  .sec-row{ display:grid; grid-template-columns:1fr 54px 74px; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--hairline); }
-  .sec-row:first-of-type{ border-top:none; padding-top:2px; }
-  .sec-name{ font-size:12px; color:var(--bone); }
-  .sec-name small{ display:block; font-family:'IBM Plex Mono'; font-size:8px; color:var(--ash-dim); letter-spacing:.06em; margin-top:2px; }
-  .sec-bar{ height:3px; background:var(--hairline); position:relative; overflow:hidden; }
-  .sec-bar > div{ position:absolute; left:0; top:0; bottom:0; }
-  .sec-row .tag{ justify-self:end; }
-
-  .stack{ display:flex; height:6px; border-radius:1px; overflow:hidden; background:var(--hairline); margin-bottom:8px; }
-  .stack > div{ height:100%; }
-  .legend{ display:flex; flex-wrap:wrap; gap:4px 14px; font-family:'IBM Plex Mono'; font-size:9px; color:var(--ash); }
-  .legend i{ display:inline-block; width:7px; height:7px; border-radius:1px; margin-right:5px; vertical-align:-1px; }
-
-  .chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
-  .chip{ font-family:'Cormorant Garamond', serif; font-size:15px; color:var(--signal-bright); border:1px solid var(--signal-dim); border-radius:2px; padding:2px 8px; }
-  .chips-label{ margin-top:12px; font-family:'IBM Plex Mono'; font-size:9px; color:var(--ash); letter-spacing:.06em; }
-
-  .spark{ display:flex; align-items:flex-end; gap:3px; height:46px; }
-  .spark > div{ flex:1; background:var(--signal); min-height:1px; border-radius:1px 1px 0 0; opacity:.85; }
-  .spark > div.zero{ background:var(--hairline); opacity:1; }
-  .spark > div.today{ background:var(--signal-bright); }
-  .spark-axis{ display:flex; justify-content:space-between; margin-top:5px; font-family:'IBM Plex Mono'; font-size:8px; color:var(--ash-dim); }
-  .dash-foot{ text-align:center; font-family:'IBM Plex Mono'; font-size:8px; color:var(--ash-dim); letter-spacing:.06em; line-height:1.6; padding:4px 0 2px; }
+  .dash-inner{ max-width:480px; margin:0 auto; display:flex; flex-direction:column; gap:26px; }
+  .d-label{ font-size:13px; font-weight:500; color:var(--d-muted); margin-bottom:10px; }
+  .d-lvl{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+  .d-lvl-num{ font-size:30px; font-weight:600; line-height:1; color:var(--bone); }
+  .d-lvl-rank{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size:22px; color:var(--signal-bright); margin-left:10px; }
+  .d-lvl-xp{ font-size:13px; color:var(--d-muted); white-space:nowrap; }
+  .d-bar{ height:6px; background:var(--d-track); border-radius:3px; overflow:hidden; margin-top:14px; }
+  .d-bar > div{ height:100%; background:var(--signal); border-radius:3px; }
+  .d-sub{ margin-top:8px; font-size:13px; color:var(--d-muted); }
+  .d-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .d-stat{ background:var(--surface); border-radius:10px; padding:14px 8px 12px; text-align:center; }
+  .d-stat .v{ font-size:24px; font-weight:600; color:var(--bone); line-height:1.1; }
+  .d-stat .l{ margin-top:4px; font-size:12px; color:var(--d-muted); }
+  .d-cta{ width:100%; padding:15px; border:none; border-radius:10px; background:var(--signal); color:var(--void); font-family:'Inter', sans-serif; font-size:15px; font-weight:600; cursor:pointer; }
+  .d-cta.idle{ background:var(--surface); color:var(--d-muted); font-weight:500; cursor:default; }
+  .d-list{ background:var(--surface); border-radius:10px; padding:2px 16px; }
+  .d-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-top:1px solid var(--d-track); }
+  .d-row:first-child{ border-top:none; }
+  .d-word{ font-family:'Cormorant Garamond', serif; font-size:20px; color:var(--bone); line-height:1.2; }
+  .d-en{ font-size:13px; color:var(--d-muted); margin-top:2px; }
+  .d-why{ font-size:12px; color:var(--d-muted); white-space:nowrap; }
+  .d-why.warn{ color:var(--d-warn); }
+  .d-sec{ flex:1; min-width:0; }
+  .d-sec-name{ font-size:14px; color:var(--bone); }
+  .d-sec-name span{ display:block; font-size:12px; color:var(--d-muted); margin-top:3px; }
+  .d-sec-name span.warn{ color:var(--d-warn); }
+  .d-sec .d-bar{ margin-top:8px; height:4px; }
+  .d-sec-count{ font-size:13px; color:var(--d-muted); white-space:nowrap; min-width:52px; text-align:right; }
+  .d-empty{ font-size:14px; color:var(--d-muted); line-height:1.5; padding:12px 0; }
+  .d-note{ font-size:12px; color:var(--d-muted); text-align:center; line-height:1.5; }
 </style>
 </head>
 <body>
@@ -828,12 +809,12 @@ function computeDashboard(deck, sections, fsrs, log, st, prog, now){
     const lapses = f.lapses || 0;
     const overdueDays = f.due ? Math.floor((nowMs - new Date(f.due).getTime())/DAY) : 0;
     let score = 0, reason = null, tone = '';
-    if(lapses >= 4){ score += 10; reason = `leech · ${lapses} misses`; tone = 'alarm'; }
-    if(p.last === 1){ score += 6; reason = reason || 'last: again'; tone = tone || 'alarm'; }
-    else if(p.last === 2){ score += 3; reason = reason || (p.lastTwo.every(x=>x===2) && p.lastTwo.length===2 ? 'hard ×2' : 'last: hard'); }
+    if(lapses >= 4){ score += 10; reason = `missed ${lapses}×`; tone = 'warn'; }
+    if(p.last === 1){ score += 6; reason = reason || 'missed last time'; tone = tone || 'warn'; }
+    else if(p.last === 2){ score += 3; reason = reason || 'hard last time'; }
     score += lapses*1.5;
-    if(overdueDays >= 2){ score += Math.min(overdueDays, 10)*0.5; reason = reason || `overdue ${overdueDays}d`; }
-    if(f.stability && f.stability < 2 && !reason){ score += 1; reason = 'not sticking yet'; }
+    if(overdueDays >= 2){ score += Math.min(overdueDays, 10)*0.5; reason = reason || `overdue ${overdueDays} days`; }
+    if(f.stability && f.stability < 2 && !reason){ score += 1; reason = 'still new'; }
     if(score > 0 && reason) focus.push({ id:c.id, it:c.front_it, en:c.back_en, section:c.section, score, reason, tone });
   });
   focus.sort((a,b)=>b.score-a.score);
@@ -880,77 +861,52 @@ function renderDashboard(){
   // 'Due now' follows the STUDY section filter, so it matches what the review queue will show
   D.dueNow = DECK.filter(c=>{ if(!activeSections.includes(c.section)) return false; const f = fsrsState[c.id]; return !f.due || new Date(f.due) <= new Date(); }).length;
   const L = D.level;
-  const nextRankLine = L.nextRank ? ` · ${L.nextRank.name} at LV ${L.nextRank.level}` : '';
-  const pct = n => D.mixTotal ? Math.round(100*n/D.mixTotal) : 0;
+  const nd = nextDueDate();
 
-  const focusHtml = D.focus.length
-    ? D.focus.map(f=>`<div class="focus-row"><div><div class="focus-word">${esc(f.it)}</div><div class="focus-en">${esc(f.en)} · §${f.section}</div></div><span class="tag ${f.tone}">${esc(f.reason)}</span></div>`).join('')
-      + (D.focusMore ? `<div class="dash-foot" style="text-align:left;padding-top:8px">+${D.focusMore} more flagged</div>` : '')
-    : `<div class="empty">${D.seenTotal ? 'Nothing weak right now. Keep clearing the daily queue.' : 'Review a few cards and your weak spots show up here.'}</div>`;
+  const cta = D.dueNow
+    ? `<button class="d-cta" id="dashStart">Review ${D.dueNow} card${D.dueNow === 1 ? '' : 's'}</button>`
+    : `<button class="d-cta idle" disabled>All caught up${nd ? ' · next due ' + esc(nd.toLocaleDateString(undefined,{month:'short', day:'numeric'})) : ''}</button>`;
+
+  const focus = D.focus.slice(0,3);
+  const focusHtml = focus.length
+    ? `<div class="d-list">${focus.map(f=>`<div class="d-row"><div><div class="d-word">${esc(f.it)}</div><div class="d-en">${esc(f.en)}</div></div><div class="d-why ${f.tone === 'warn' ? 'warn' : ''}">${esc(f.reason)}</div></div>`).join('')}</div>`
+    : `<div class="d-empty">${D.seenTotal ? 'Nothing weak right now. Keep clearing the daily reviews.' : 'Review a few cards and your weak spots will show up here.'}</div>`;
 
   const secHtml = D.sections.map(s=>{
-    const w = s.total ? (100*s.seen/s.total) : 0, wm = s.total ? (100*s.mastered/s.total) : 0;
-    return `<div class="sec-row"><div class="sec-name">§${s.sid} ${esc(s.name)}<small>${s.seen}/${s.total} SEEN · ${s.mastered} SOLID</small></div>`
-      + `<div class="sec-bar"><div style="width:${w}%;background:var(--signal-dim)"></div><div style="width:${wm}%;background:var(--signal)"></div></div>`
-      + `<span class="tag ${s.tone}">${esc(s.status)}</span></div>`;
+    const note = s.status === 'untouched' ? '<span>not started</span>' : s.status === 'focus' ? '<span class="warn">needs work</span>' : '';
+    const w = s.total ? (100*s.mastered/s.total) : 0;
+    return `<div class="d-row"><div class="d-sec"><div class="d-sec-name">${s.sid}. ${esc(s.name)}${note}</div><div class="d-bar"><div style="width:${w.toFixed(1)}%"></div></div></div><div class="d-sec-count">${s.mastered}/${s.total}</div></div>`;
   }).join('');
 
-  const B = D.buckets, T = D.deckTotal;
-  const seg = (n,color)=> n ? `<div style="width:${100*n/T}%;background:${color}"></div>` : '';
-
-  const maxDay = Math.max(1, ...D.days.map(d=>d.n));
-  const sparkHtml = D.days.map((d,i)=>`<div class="${d.n? '' : 'zero'} ${i===13?'today':''}" style="height:${d.n ? Math.max(8, 100*d.n/maxDay) : 4}%" title="${d.n} reviews"></div>`).join('');
-  const activeDays = D.days.filter(d=>d.n).length;
-
-  const easyHtml = D.easyCards.length
-    ? `<div class="chips-label">LAST RATED EASY · ${D.easyCards.length} CARDS</div><div class="chips">${D.easyCards.slice(0,24).map(c=>`<span class="chip">${esc(c.front_it)}</span>`).join('')}${D.easyCards.length > 24 ? `<span class="chip" style="color:var(--ash)">+${D.easyCards.length-24} more</span>` : ''}</div>`
-    : `<div class="chips-label">No cards rated Easy yet${D.logCount ? '' : ' (tracking starts with your next review)'}.</div>`;
-
-  const since = D.trackingSince ? new Date(D.trackingSince).toLocaleDateString(undefined,{month:'short', day:'numeric', year:'numeric'}) : '';
-  const footLine = D.legacyReviews ? `${D.legacyReviews} earlier reviews counted toward XP. Rating history tracked since ${since}.` : `Tracking since ${since}.`;
-
   dashInner.innerHTML = `
-    <div class="panel">
-      <div class="panel-title"><span>Level</span><span class="aside">${D.xp.toLocaleString()} XP total</span></div>
-      <div class="lvl-row"><div class="lvl-big">${L.level}<em>${esc(L.rank)}</em></div><div class="lvl-xp">${L.into} / ${L.span} XP</div></div>
-      <div class="bar"><div style="width:${(L.pct*100).toFixed(1)}%"></div></div>
-      <div class="lvl-next">${L.toNext} XP to LV ${L.level+1}${nextRankLine}</div>
+    <div>
+      <div class="d-lvl"><div><span class="d-lvl-num">Level ${L.level}</span><span class="d-lvl-rank">${esc(L.rank)}</span></div><div class="d-lvl-xp">${L.into} / ${L.span} XP</div></div>
+      <div class="d-bar"><div style="width:${(L.pct*100).toFixed(1)}%"></div></div>
+      <div class="d-sub">${L.toNext} XP to level ${L.level+1}</div>
     </div>
 
-    <div class="kpis">
-      <div class="kpi"><div class="v">${D.streak}</div><div class="l">Streak</div></div>
-      <div class="kpi"><div class="v">${D.dueNow}</div><div class="l">Due now</div></div>
-      <div class="kpi"><div class="v">${D.reviews7}</div><div class="l">Reviews 7d</div></div>
-      <div class="kpi"><div class="v">${D.retention === null ? '—' : D.retention + '%'}</div><div class="l">Recall 30d</div></div>
+    <div class="d-stats">
+      <div class="d-stat"><div class="v">${D.streak}</div><div class="l">Day streak</div></div>
+      <div class="d-stat"><div class="v">${D.dueNow}</div><div class="l">Due now</div></div>
+      <div class="d-stat"><div class="v">${D.retention === null ? '–' : D.retention + '%'}</div><div class="l">Recall, 30 days</div></div>
     </div>
 
-    <div class="panel">
-      <div class="panel-title"><span>Focus next</span><span class="aside">${D.focus.length ? 'weakest first' : ''}</span></div>
+    ${cta}
+
+    <div>
+      <div class="d-label">Practice next</div>
       ${focusHtml}
     </div>
 
-    <div class="panel">
-      <div class="panel-title"><span>Sections</span><span class="aside">${D.untouched ? D.untouched + ' untouched' : D.seenTotal + '/' + T + ' cards seen'}</span></div>
-      ${secHtml}
+    <div>
+      <div class="d-label">Sections learned</div>
+      <div class="d-list">${secHtml}</div>
     </div>
 
-    <div class="panel">
-      <div class="panel-title"><span>Deck & ratings</span><span class="aside">last 30d · ${D.mixTotal} reviews</span></div>
-      <div class="stack">${seg(B.mastered,'var(--signal-bright)')}${seg(B.solid,'var(--signal)')}${seg(B.learning,'var(--signal-dim)')}</div>
-      <div class="legend"><span><i style="background:var(--signal-bright)"></i>Mastered ${B.mastered}</span><span><i style="background:var(--signal)"></i>Solid ${B.solid}</span><span><i style="background:var(--signal-dim)"></i>Learning ${B.learning}</span><span><i style="background:var(--hairline)"></i>New ${B.fresh}</span></div>
-      <div class="stack" style="margin-top:14px">${D.mixTotal ? `<div style="width:${pct(D.mix[1])}%;background:var(--alarm)"></div><div style="width:${pct(D.mix[2])}%;background:var(--ash-dim)"></div><div style="width:${pct(D.mix[3])}%;background:var(--signal)"></div><div style="width:${pct(D.mix[4])}%;background:var(--signal-bright)"></div>` : ''}</div>
-      <div class="legend"><span><i style="background:var(--alarm)"></i>Again ${pct(D.mix[1])}%</span><span><i style="background:var(--ash-dim)"></i>Hard ${pct(D.mix[2])}%</span><span><i style="background:var(--signal)"></i>Good ${pct(D.mix[3])}%</span><span><i style="background:var(--signal-bright)"></i>Easy ${pct(D.mix[4])}%</span></div>
-      ${easyHtml}
-    </div>
-
-    <div class="panel">
-      <div class="panel-title"><span>Last 14 days</span><span class="aside">${activeDays}/14 days active</span></div>
-      <div class="spark">${sparkHtml}</div>
-      <div class="spark-axis"><span>2 WK AGO</span><span>TODAY</span></div>
-    </div>
-
-    <div class="dash-foot">${esc(footLine)}<br>Solid = remembered for 1–3 weeks · Mastered = 3+ weeks</div>
+    <div class="d-note">A card counts as learned once you remember it for a week or more.</div>
   `;
+  const start = document.getElementById('dashStart');
+  if(start) start.addEventListener('click', ()=>setTab('review'));
 }
 
 /* ---------- Tabs ---------- */
@@ -961,10 +917,11 @@ function setTab(t){
   reviewView.style.display = dash ? 'none' : '';
   meterRow.style.display = dash ? 'none' : '';
   sectionsRow.style.display = dash ? 'none' : '';
-  hintToggleBtn.style.visibility = dash ? 'hidden' : '';
+  hintToggleBtn.style.display = dash ? 'none' : '';
   reviewFooter.style.display = dash ? 'none' : '';
-  dirToggle.style.visibility = dash ? 'hidden' : '';
+  dirToggle.style.display = dash ? 'none' : '';
   dashView.classList.toggle('show', dash);
+  document.body.classList.toggle('dash-mode', dash);
   if(dash){ renderDashboard(); dashView.scrollTop = 0; }
   else if(qi >= queue.length){
     // Coming back to Review after the queue was cleared: pick up anything that came due since.
